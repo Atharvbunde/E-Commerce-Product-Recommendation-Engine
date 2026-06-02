@@ -215,10 +215,7 @@ P402 - Yoga Mat
 👨‍💻 Developed By
 
 Atharv Bunde
-
-🎓 Mentor
-
-Umesh Yadav
+Mechatronics Student
 
 🔗 Connect
 
