@@ -1,0 +1,11 @@
+Sample Recommendation Report
+
+User: U001
+Recommended Products:
+1. Mechanical Keyboard
+2. Wireless Gaming Mouse
+3. Noise Cancelling Headphones
+4. Python Programming Book
+5. USB-C Fast Charger
+
+This report is generated using category, rating, popularity, and user interaction scoring.

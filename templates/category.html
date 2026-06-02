@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+{% block content %}
+<section class="panel">
+    <h1>Category-wise Top Products</h1>
+    <form method="POST" class="form-box">
+        <label>Select Category</label>
+        <select name="category">
+            {% for category in categories %}
+            <option value="{{ category }}" {% if category == selected_category %}selected{% endif %}>{{ category }}</option>
+            {% endfor %}
+        </select>
+        <button class="btn" type="submit">Show Top Products</button>
+    </form>
+</section>
+
+<section class="product-grid">
+    {% for item in recs %}
+    <div class="product-card">
+    <h3>{{ item.name }}</h3>
+    <p><b>ID:</b> {{ item.product_id }}</p>
+    <p>{{ item.category }} | {{ item.brand }}</p>
+    <p>₹{{ item.price }} | ⭐ {{ item.rating }}</p>
+    {% if item.score %}<p class="score">Score: {{ item.score }}</p>{% endif %}
+</div>
+    {% endfor %}
+</section>
+{% endblock %}

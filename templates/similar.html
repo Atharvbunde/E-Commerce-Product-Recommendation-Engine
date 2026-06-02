@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+{% block content %}
+<section class="panel">
+    <h1>Similar Product Recommendation</h1>
+    <form method="POST" class="form-box">
+        <label>Select Product</label>
+        <select name="product_id">
+            {% for product in products %}
+            <option value="{{ product.product_id }}" {% if product.product_id == selected_product %}selected{% endif %}>{{ product.product_id }} - {{ product.name }}</option>
+            {% endfor %}
+        </select>
+        <button class="btn" type="submit">Find Similar</button>
+    </form>
+</section>
+
+<section class="product-grid">
+    {% for item in recs %}
+    <div class="product-card">
+    <h3>{{ item.name }}</h3>
+    <p><b>ID:</b> {{ item.product_id }}</p>
+    <p>{{ item.category }} | {{ item.brand }}</p>
+    <p>₹{{ item.price }} | ⭐ {{ item.rating }}</p>
+    {% if item.score %}<p class="score">Score: {{ item.score }}</p>{% endif %}
+</div>
+    {% endfor %}
+</section>
+{% endblock %}

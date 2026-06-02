@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+{% block content %}
+<section class="panel">
+    <h1>Personalized User Recommendations</h1>
+    <form method="POST" class="form-box">
+        <label>Select User</label>
+        <select name="user_id">
+            {% for user in users %}
+            <option value="{{ user.user_id }}" {% if user.user_id == selected_user %}selected{% endif %}>{{ user.user_id }} - {{ user.name }}</option>
+            {% endfor %}
+        </select>
+        <label>Top N</label>
+        <input type="number" name="top_n" value="6" min="1" max="12">
+        <button class="btn" type="submit">Recommend</button>
+    </form>
+</section>
+
+<section class="product-grid">
+    {% for item in recs %}
+    <div class="product-card">
+    <h3>{{ item.name }}</h3>
+    <p><b>ID:</b> {{ item.product_id }}</p>
+    <p>{{ item.category }} | {{ item.brand }}</p>
+    <p>₹{{ item.price }} | ⭐ {{ item.rating }}</p>
+    {% if item.score %}<p class="score">Score: {{ item.score }}</p>{% endif %}
+</div>
+    {% endfor %}
+</section>
+{% endblock %}

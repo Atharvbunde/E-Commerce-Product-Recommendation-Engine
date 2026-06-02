@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+{% block content %}
+<section class="panel">
+    <h1>Analytics Dashboard</h1>
+    <div class="cards">
+        <div class="card"><h3>Total Products</h3><p>{{ data.total_products }}</p></div>
+        <div class="card"><h3>Total Users</h3><p>{{ data.total_users }}</p></div>
+        <div class="card"><h3>Total Interactions</h3><p>{{ data.total_interactions }}</p></div>
+    </div>
+</section>
+
+<section class="chart-panel">
+    <h2>Category Distribution</h2>
+    <canvas id="categoryChart"></canvas>
+</section>
+
+<section class="chart-panel">
+    <h2>Popular Products</h2>
+    <canvas id="popularChart"></canvas>
+</section>
+
+<script>
+const categoryLabels = {{ data.category_count.keys()|list|tojson }};
+const categoryValues = {{ data.category_count.values()|list|tojson }};
+const popularLabels = {{ data.popular_products|map(attribute='name')|list|tojson }};
+const popularValues = {{ data.popular_products|map(attribute='popularity')|list|tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+{% endblock %}
